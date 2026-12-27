@@ -2,7 +2,10 @@
   "name": "pharmaflow",
   "private": true,
   "version": "0.1.0",
-  "workspaces": ["packages/*", "apps/*"],
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
   "scripts": {
     "build:shared": "npm run build -w @pharmaflow/shared",
     "dev:api": "npm run start:dev -w @pharmaflow/api",
@@ -13,5 +16,12 @@
     "db:seed": "npm run prisma:seed -w @pharmaflow/api",
     "postinstall": "npm run build -w @pharmaflow/shared"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "^8.5.35"
+    }
+  }
 }
